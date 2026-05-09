@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Tracker — Family Investment Journal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js for monthly chart -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- ===== TOP NAV ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">✦</span>
+        <span class="brand-name">GoldTrack</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="icon-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== HERO TAGLINE ===== -->
+    <section class="hero">
+      <h1 class="hero-title">Family Gold Journal</h1>
+      <p class="hero-sub">Track every gram. Build generational wealth, together.</p>
+    </section>
+
+    <!-- ===== DASHBOARD SUMMARY CARDS ===== -->
+    <section class="dashboard" aria-label="Summary Dashboard">
+      <div class="card summary-card" id="card-mom">
+        <div class="card-icon">👩</div>
+        <div class="card-body">
+          <span class="card-label">Mom's Total</span>
+          <span class="card-value" id="dash-mom">₹0.00</span>
+        </div>
+      </div>
+      <div class="card summary-card" id="card-me">
+        <div class="card-icon">👤</div>
+        <div class="card-body">
+          <span class="card-label">My Total</span>
+          <span class="card-value" id="dash-me">₹0.00</span>
+        </div>
+      </div>
+      <div class="card summary-card accent" id="card-combined">
+        <div class="card-icon">💰</div>
+        <div class="card-body">
+          <span class="card-label">Combined</span>
+          <span class="card-value" id="dash-combined">₹0.00</span>
+        </div>
+      </div>
+      <div class="card summary-card gold" id="card-gold">
+        <div class="card-icon">⚖️</div>
+        <div class="card-body">
+          <span class="card-label">Gold Accumulated</span>
+          <span class="card-value" id="dash-gold">0.00 mg</span>
+        </div>
+      </div>
+      <div class="card summary-card" id="card-entries">
+        <div class="card-icon">📋</div>
+        <div class="card-body">
+          <span class="card-label">Total Entries</span>
+          <span class="card-value" id="dash-entries">0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ADD RECORD FORM ===== -->
+    <section class="card form-card" aria-label="Add Investment Record">
+      <h2 class="section-title">
+        <span class="section-icon">➕</span> Add Daily Record
+      </h2>
+      <form id="investmentForm" novalidate>
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="momAmount">Mom's Investment (₹)</label>
+            <input type="number" id="momAmount" name="momAmount"
+              placeholder="e.g. 500" min="0" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="myAmount">My Investment (₹)</label>
+            <input type="number" id="myAmount" name="myAmount"
+              placeholder="e.g. 300" min="0" step="0.01" required />
+          </div>
+
+          <div class="form-group">
+            <label for="goldPrice">Gold Price per mg (₹)</label>
+            <input type="number" id="goldPrice" name="goldPrice"
+              placeholder="e.g. 62.5" min="0.01" step="0.01" required />
+          </div>
+
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-bar" id="previewBar" hidden>
+          <span>Total: <strong id="prevTotal">₹0</strong></span>
+          <span>Gold: <strong id="prevGold">0.00 mg</strong></span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="saveBtn">
+          <span class="btn-icon">💾</span> Save Record
+        </button>
+      </form>
+    </section>
+
+    <!-- ===== MONTHLY CHART ===== -->
+    <section class="card chart-card" aria-label="Monthly Statistics">
+      <h2 class="section-title">
+        <span class="section-icon">📊</span> Monthly Overview
+      </h2>
+      <div class="chart-wrapper">
+        <canvas id="monthlyChart" aria-label="Monthly investment chart"></canvas>
+      </div>
+      <div id="chartEmpty" class="empty-chart-msg" hidden>
+        No data yet — add your first record above!
+      </div>
+    </section>
+
+    <!-- ===== HISTORY TABLE ===== -->
+    <section class="card history-card" aria-label="Investment History">
+      <div class="history-header">
+        <h2 class="section-title">
+          <span class="section-icon">📜</span> History
+        </h2>
+        <div class="history-controls">
+          <input type="text" id="searchDate" placeholder="Search by date…" class="search-input" aria-label="Search by date" />
+          <select id="filterMonth" class="filter-select" aria-label="Filter by month">
+            <option value="">All Months</option>
+          </select>
+          <div class="export-group">
+            <button id="exportCSV" class="btn-outline" title="Export CSV">⬇ CSV</button>
+            <label class="btn-outline import-label" title="Import CSV">
+              ⬆ Import
+              <input type="file" id="importCSV" accept=".csv" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-scroll" role="region" aria-label="Records table" tabindex="0">
+        <table id="historyTable" aria-label="Investment history">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Mom (₹)</th>
+              <th>Me (₹)</th>
+              <th>Total (₹)</th>
+              <th>Gold Price</th>
+              <th>Gold (mg)</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" hidden>
+        <div class="empty-icon">🪙</div>
+        <p class="empty-title">No records yet</p>
+        <p class="empty-sub">Start by adding your first daily investment above.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>GoldTrack &nbsp;·&nbsp; Your family's gold journey &nbsp;·&nbsp; Data stored locally on this device</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

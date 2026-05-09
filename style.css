@@ -1,0 +1,552 @@
+/* ============================================================
+   GoldTrack — style.css
+   Mobile-first, banking-style, dark-mode-ready
+   ============================================================ */
+
+/* ---- Google Fonts ---- */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   1. CSS VARIABLES (Light Theme)
+   ============================================================ */
+:root {
+  --bg:          #f4f1ec;        /* warm parchment */
+  --surface:     #ffffff;
+  --surface2:    #faf8f4;
+  --border:      #e8e2d8;
+  --text-primary:#1a1612;
+  --text-sec:    #6b6459;
+  --text-muted:  #a09890;
+
+  --gold-100:    #fff9e6;
+  --gold-200:    #fde99a;
+  --gold-400:    #f0c040;
+  --gold-500:    #d4a017;
+  --gold-600:    #a87b0b;
+
+  --accent:      #2d6a4f;        /* deep forest green — complements gold */
+  --accent-light:#e8f5ee;
+  --accent-dark: #1b4332;
+
+  --danger:      #c0392b;
+  --danger-bg:   #fdf0ee;
+
+  --shadow-sm:   0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:   0 6px 24px rgba(0,0,0,.09);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,.12);
+
+  --radius-sm:   10px;
+  --radius-md:   18px;
+  --radius-lg:   24px;
+
+  --font-display:'DM Serif Display', Georgia, serif;
+  --font-body:   'DM Sans', system-ui, sans-serif;
+
+  --transition:  0.22s cubic-bezier(.4,0,.2,1);
+}
+
+/* Dark Mode */
+[data-theme="dark"] {
+  --bg:          #0f0d0a;
+  --surface:     #1c1914;
+  --surface2:    #252118;
+  --border:      #333026;
+  --text-primary:#f0ead8;
+  --text-sec:    #a09070;
+  --text-muted:  #5c5448;
+
+  --gold-100:    #2a2210;
+  --gold-200:    #4a3b0a;
+  --accent-light:#0e2018;
+  --shadow-sm:   0 2px 8px rgba(0,0,0,.35);
+  --shadow-md:   0 6px 24px rgba(0,0,0,.45);
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* Subtle noise texture overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================================
+   3. TOPBAR
+   ============================================================ */
+.topbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(244,241,236,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+[data-theme="dark"] .topbar { background: rgba(15,13,10,0.88); }
+
+.topbar-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-icon {
+  color: var(--gold-500);
+  font-size: 1.3rem;
+  animation: spin-slow 8s linear infinite;
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px; height: 38px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.icon-btn:hover { transform: scale(1.08); box-shadow: var(--shadow-sm); }
+.icon-btn:active { transform: scale(0.96); }
+
+/* ============================================================
+   4. LAYOUT / CONTAINER
+   ============================================================ */
+.container {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 16px 40px;
+  position: relative; z-index: 1;
+}
+
+/* ============================================================
+   5. HERO
+   ============================================================ */
+.hero {
+  text-align: center;
+  padding: 40px 20px 28px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.hero-title::after {
+  content: '';
+  display: block;
+  width: 48px; height: 3px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-400));
+  border-radius: 2px;
+  margin: 12px auto 0;
+}
+.hero-sub {
+  color: var(--text-sec);
+  font-size: .95rem;
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+/* ============================================================
+   6. CARDS
+   ============================================================ */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), background var(--transition), border-color var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* ============================================================
+   7. DASHBOARD GRID
+   ============================================================ */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 520px) {
+  .dashboard { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* The "combined" card spans full width on tiny screens */
+#card-combined { grid-column: span 2; }
+@media (min-width: 520px) { #card-combined { grid-column: span 1; } }
+
+.summary-card {
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: var(--radius-md);
+  cursor: default;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.summary-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+
+.summary-card.accent {
+  background: var(--accent-light);
+  border-color: #b7dfc9;
+}
+.summary-card.gold {
+  background: var(--gold-100);
+  border-color: var(--gold-200);
+}
+
+.card-icon { font-size: 1.7rem; line-height: 1; flex-shrink: 0; }
+.card-body  { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.card-value { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.summary-card.gold .card-value { color: var(--gold-600); }
+.summary-card.accent .card-value { color: var(--accent-dark); }
+
+/* ============================================================
+   8. FORM CARD
+   ============================================================ */
+.form-card { margin-bottom: 20px; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-icon { font-style: normal; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media (max-width: 420px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.form-group input {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-family: var(--font-body);
+  font-size: .95rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  -webkit-appearance: none;
+}
+.form-group input:focus {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(212,160,23,.15);
+  background: var(--surface);
+}
+.form-group input::placeholder { color: var(--text-muted); }
+
+/* Live Preview bar */
+.preview-bar {
+  display: flex; gap: 20px; flex-wrap: wrap;
+  background: var(--gold-100);
+  border: 1px solid var(--gold-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: .9rem;
+  color: var(--text-sec);
+  margin-bottom: 16px;
+  animation: fadeIn .2s ease;
+}
+.preview-bar strong { color: var(--gold-600); }
+
+/* Save button */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--gold-500) 0%, var(--gold-400) 100%);
+  color: #1a1200;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 14px rgba(212,160,23,.35);
+  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+  position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.2), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(212,160,23,.45); }
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary.loading { filter: brightness(.85); cursor: not-allowed; }
+
+/* ============================================================
+   9. CHART CARD
+   ============================================================ */
+.chart-card { margin-bottom: 20px; }
+.chart-wrapper { position: relative; height: 230px; }
+.empty-chart-msg { text-align: center; color: var(--text-muted); font-size: .9rem; padding: 16px 0; }
+
+/* ============================================================
+   10. HISTORY CARD
+   ============================================================ */
+.history-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (min-width: 600px) {
+  .history-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .history-header .section-title { margin-bottom: 0; }
+}
+
+.history-controls {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+
+.search-input, .filter-select {
+  background: var(--surface2);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: var(--font-body);
+  font-size: .85rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color var(--transition);
+  -webkit-appearance: none;
+}
+.search-input { width: 148px; }
+.filter-select { width: 130px; }
+.search-input:focus, .filter-select:focus { border-color: var(--gold-500); }
+
+.export-group { display: flex; gap: 6px; }
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-family: var(--font-body);
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.btn-outline:hover {
+  border-color: var(--gold-500);
+  background: var(--gold-100);
+  color: var(--gold-600);
+}
+.import-label { cursor: pointer; }
+
+/* ============================================================
+   11. TABLE
+   ============================================================ */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius-sm); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .88rem;
+  min-width: 560px;
+}
+
+thead tr {
+  background: var(--surface2);
+  border-bottom: 2px solid var(--border);
+}
+th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition);
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+tbody tr.highlight-row { background: var(--gold-100); }
+
+td {
+  padding: 11px 14px;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+td.gold-cell { color: var(--gold-600); font-weight: 600; }
+td.total-cell { font-weight: 700; }
+
+/* Delete button */
+.btn-delete {
+  background: var(--danger-bg);
+  border: 1px solid #e8b0aa;
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+}
+.btn-delete:hover { background: #fbd5d1; transform: scale(1.05); }
+.btn-delete:active { transform: scale(.96); }
+
+/* ============================================================
+   12. EMPTY STATE
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  animation: fadeIn .4s ease;
+}
+.empty-icon { font-size: 3.5rem; margin-bottom: 14px; }
+.empty-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--text-primary); margin-bottom: 6px; }
+.empty-sub { color: var(--text-muted); font-size: .9rem; }
+
+/* ============================================================
+   13. TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #1a1612;
+  color: #f0ead8;
+  padding: 12px 22px;
+  border-radius: 100px;
+  font-size: .9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  opacity: 0;
+  transition: transform .32s cubic-bezier(.4,0,.2,1), opacity .32s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.toast-success { background: #1b4332; }
+.toast.toast-error   { background: #7b1e1e; }
+.toast.toast-info    { background: #1a3a5c; }
+
+[data-theme="dark"] .toast { background: #f0ead8; color: #1a1612; }
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 20px 16px 32px;
+  color: var(--text-muted);
+  font-size: .78rem;
+  position: relative; z-index: 1;
+}
+
+/* ============================================================
+   15. ANIMATIONS
+   ============================================================ */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Stagger cards on load */
+.summary-card   { animation: popIn .35s ease backwards; }
+#card-mom       { animation-delay: .04s; }
+#card-me        { animation-delay: .10s; }
+#card-combined  { animation-delay: .16s; }
+#card-gold      { animation-delay: .22s; }
+#card-entries   { animation-delay: .28s; }
+
+.form-card    { animation: fadeIn .4s .18s ease backwards; }
+.chart-card   { animation: fadeIn .4s .26s ease backwards; }
+.history-card { animation: fadeIn .4s .34s ease backwards; }
+
+/* Row highlight on insert */
+@keyframes rowFlash {
+  0%   { background: var(--gold-100); }
+  100% { background: transparent; }
+}
+.row-new { animation: rowFlash 1.2s ease; }
+
+/* ============================================================
+   16. SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
